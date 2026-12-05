@@ -1,7 +1,6 @@
 # Empathy Circuits in LLMs and VLMs
 
-Code for a mechanistic study of empathy in language models, following *"Empathy Circuits in Large Language Models: A Mechanistic,
-Causal, and Universal Representation"* (A. Ashok, IIT Kharagpur), plus a multimodal extension to public vision-language models.
+Code for a mechanistic study of empathy in language models, following Initial percepts planned for LLMs only plus a multimodal extension to public vision-language models.
 Sized to run on **one A100**.
 
 > **Status.** The code has been written against the Hugging Face / PyTorch APIs but **has not been executed end-to-end by its
