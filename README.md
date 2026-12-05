@@ -3,11 +3,6 @@
 Code for a mechanistic study of empathy in language models, following Initial percepts planned for LLMs only plus a multimodal extension to public vision-language models.
 Sized to run on **one A100**.
 
-> **Status.** The code has been written against the Hugging Face / PyTorch APIs but **has not been executed end-to-end by its
-> author**; it was only syntax-checked. An embedded test suite (`tests/`, CPU, offline, randomly initialised tiny Llama) is
-> included - run `pytest` first. **No experimental results are included or claimed.** All numbers must come from your own runs.
-> Read `docs/PAPER_NOTES.md` for places where this code deliberately departs from, or adds controls to, the paper.
-
 ## What is implemented
 
 | Paper section | Module / script | What it does |
