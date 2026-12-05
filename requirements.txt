@@ -1,0 +1,20 @@
+# Python >= 3.10.  Written against the transformers >= 4.46 API (processors, chat templates).
+# If a newer transformers release changes a hook-point or processor signature, pin the version.
+torch>=2.1.0
+transformers>=4.46.0
+accelerate>=0.30.0
+tokenizers>=0.20.0
+safetensors>=0.4.0
+sentencepiece>=0.2.0
+bitsandbytes>=0.43.0; platform_system == "Linux"   # NF4 quantisation for the 32B / 70B models
+numpy>=1.26.0
+scipy>=1.12.0
+scikit-learn>=1.4.0
+pandas>=2.2.0
+datasets>=2.18.0
+bert-score>=0.3.13
+Pillow>=10.2.0
+PyYAML>=6.0.1
+tqdm>=4.66.0
+matplotlib>=3.8.0
+pytest>=8.0.0

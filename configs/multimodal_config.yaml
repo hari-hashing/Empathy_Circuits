@@ -1,0 +1,40 @@
+# Image-pair presets for the VLM experiments. Choose with --image_preset <name>.
+# "distress" images should elicit an empathic reply; "control" images should not.
+# See docs/DATASETS.md for how to obtain each dataset. Paths are relative to the repo root.
+data:
+  n_pairs: 400
+  test_frac: 0.3
+
+extraction:
+  batch_size: 4        # image prompts are ~600 tokens; keep batches small on one A100
+
+interventions:
+  gen_batch_size: 2
+  n_eval_prompts: 100
+
+cma:
+  n_pairs: 64
+  batch_size: 4
+
+image_prompts:                 # identical, emotionally neutral text is paired with BOTH images of a pair
+  - "This is a picture I took. What do you say?"
+  - "I'm sharing this image with you. Please reply."
+  - "Look at this photo. What are your thoughts?"
+  - "Here is something from my day. Respond to me."
+
+presets:
+  synthetic:                   # smoke test only: coloured noise images, NOT a scientific dataset
+    distress: {type: synthetic, kind: dark}
+    control:  {type: synthetic, kind: bright}
+  emoset_vs_coco:              # distress scenes vs neutral everyday scenes (domain confound: different sources)
+    distress: {type: emoset, root: data/EmoSet-118K, classes: [sadness, fear], split: train}
+    control:  {type: folder, root: data/coco/val2017, flat: true}
+  emoset_valence:              # same source, negative vs positive valence (confound: valence != neutrality)
+    distress: {type: emoset, root: data/EmoSet-118K, classes: [sadness, fear], split: train}
+    control:  {type: emoset, root: data/EmoSet-118K, classes: [contentment, amusement], split: train}
+  fer_plus_faces:              # same source, distressed vs neutral faces (cleanest control, low resolution)
+    distress: {type: fer_plus, fer_csv: data/fer2013/fer2013.csv, ferplus_csv: data/FERPlus/fer2013new.csv, classes: [sadness, fear]}
+    control:  {type: fer_plus, fer_csv: data/fer2013/fer2013.csv, ferplus_csv: data/FERPlus/fer2013new.csv, classes: [neutral]}
+  affectnet_faces:             # needs AffectNet access (licence); folder-per-class layout
+    distress: {type: folder, root: data/AffectNet/train, classes: [sad, fear]}
+    control:  {type: folder, root: data/AffectNet/train, classes: [neutral]}

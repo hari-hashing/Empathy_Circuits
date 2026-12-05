@@ -1,0 +1,5 @@
+ablation:
+  top_n_heads: [1, 2, 5, 10, 20, 50]
+  top_m_mlp_layers: [1, 2, 4]
+  n_random_draws: 3
+  include_mlp: true

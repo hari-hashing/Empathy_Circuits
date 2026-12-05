@@ -1,0 +1,3 @@
+ablation:
+  p: 256                 # shared PCA dimension used by the Procrustes map
+  alphas: [1.0, 1.5, 2.0]

@@ -1,0 +1,59 @@
+# Global defaults. Every experiment / ablation merges its own YAML and CLI flags on top of this file.
+seed: 42
+tag: default                   # results/<model>/<tag>/
+output_dir: results
+cache: true
+
+device: cuda
+dtype: bfloat16                # float32 | float16 | bfloat16
+quantization: auto             # auto = use configs/models.yaml entry | none | 4bit | 8bit
+attn_implementation: null      # null = library default (sdpa). Use "eager" for attention-pattern analysis.
+
+data:
+  pairs_source: template       # template | ed_goemotions | llm_rewrite | file
+  n_pairs: 1000
+  test_frac: 0.3
+  neutral_kind: affect_removed # affect_removed | unrelated | mixed   (template source only)
+  pairs_file: null
+  lang: en                     # en | es | hi | zh  (template source; es/hi/zh are small built-in sets)
+
+extraction:
+  k_max: 50                    # singular vectors stored per layer
+  k: 10                        # working subspace rank
+  center: false                # paper Eq.5 = uncentred SVD of difference vectors
+  layer: best                  # best | <int> | <fraction in (0,1)>
+  batch_size: 32
+  store_dtype: float16
+
+interventions:
+  basis_mode: shared           # shared = one subspace broadcast to all layers (paper); per_layer = own subspace per layer
+  ablate_layers: all           # all | early | mid | late | "a-b" | [list]
+  inject_layers: mid
+  alpha_values: [0.5, 1.0, 1.5, 2.0, 3.0, 5.0]
+  default_alpha: 1.5
+  alpha_mode: relative         # relative = alpha * mean residual norm of the layer; absolute = raw alpha
+  positions: all               # all | last
+  max_new_tokens: 48
+  n_eval_prompts: 200
+  n_random_controls: 3
+  gen_batch_size: 8
+
+cma:
+  n_pairs: 128
+  batch_size: 16
+  top_k_heads: 20
+  direction: denoise           # denoise (emp->neu patch, sufficiency) | noise (neu->emp patch, necessity)
+
+universality:
+  k: 5
+  p: 256                       # common reduced dimension for Procrustes (models have different widths)
+  n_null: 200
+
+scaling:
+  top: 10                      # clarity C = sigma_1^2 / sum_{i<=top} sigma_i^2
+
+metrics:
+  scorer: lexicon              # lexicon (offline proxy) | roberta (needs metrics.empathy_model)
+  empathy_model: null          # HF id or local dir of a RoBERTa empathy classifier/regressor YOU provide
+  bertscore: true
+  bertscore_model: roberta-large

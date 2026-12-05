@@ -1,0 +1,10 @@
+name: empathy_circuits
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # Install a CUDA build of torch first if the default wheel does not match your driver, e.g.
+      #   pip install torch --index-url https://download.pytorch.org/whl/cu121
+      - -r requirements.txt
+      - -e .

@@ -1,0 +1,5 @@
+data:
+  n_pairs: 400
+ablation:
+  sources: [template_en, template_en_unrelated, template_es, template_hi, template_zh, ed_goemotions]
+  n_pairs_multilingual: 24            # the built-in es/hi/zh sets have 8 events x 3 closings = 24 pairs

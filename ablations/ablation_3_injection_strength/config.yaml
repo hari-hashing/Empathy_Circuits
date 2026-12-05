@@ -1,0 +1,5 @@
+ablation:
+  alphas: [0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 5.0]
+  alpha_modes: [relative]           # add "absolute" to also sweep raw alphas
+  bertscore_floor: 0.85             # a strength is "safe" if BERTScore >= floor AND ref_ppl <= ppl_factor * baseline
+  ppl_factor: 1.25

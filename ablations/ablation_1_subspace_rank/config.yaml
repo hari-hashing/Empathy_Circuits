@@ -1,0 +1,2 @@
+ablation:
+  k_values: [1, 2, 5, 10, 20, 50]     # must be <= extraction.k_max

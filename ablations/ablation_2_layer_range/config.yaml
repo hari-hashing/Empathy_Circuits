@@ -1,0 +1,4 @@
+ablation:
+  ranges: [early, mid, late, all]
+  basis_modes: [shared, per_layer]
+  single_layer_sweep: false          # also ablate each layer on its own (cheap logit-Y metric only)
